@@ -1,0 +1,23 @@
+{% extends "app/layout.html" %}
+{% block content %}
+{% load static %}
+
+<h2>Полезные ресурсы</h2>
+<br />
+<a href="https://store.steampowered.com/app/1422450/Deadlock/" target="_blank">
+    <img src="{% static 'app/img/steamlogo.ico' %}" alt="Logo 1" />
+    - ссылка на стим с игрой
+</a>
+<br />
+<a href="https://www.reddit.com/r/DeadlockTheGame/" target="_blank">
+    <img src="{% static 'app/img/redditlogo.ico' %}" alt="Logo 2" />
+    - ссылка на реддит по игре
+</a>
+<br />
+<a href="https://ru.wikipedia.org/wiki/Deadlock_(игра)" target="_blank">
+    <img src="{% static 'app/img/wikilogo.ico' %}" alt="Logo 3" />
+    - ссылка на вики по игре
+</a>
+
+
+{% endblock %}

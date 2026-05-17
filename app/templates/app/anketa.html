@@ -1,0 +1,44 @@
+{% extends "app/layout.html" %}
+{% block content %}
+{% if form != None %}
+<br>
+<h2>Отправьте пожалуйста заполненную анкету</h2>
+<div>
+    <form method="post">
+        {% csrf_token %}
+        <label for="{{ form.name.id_for_label }}">{{ form.name.label}}:</label>
+        {{ form.name }}
+        <br>
+        <label for="{{ form.email.id_for_label }}">{{ form.email.label}}:</label>
+        {{ form.email }}
+        <br>
+        <label for="{{ form.rating.id_for_label }}">{{ form.rating.label}}:</label>
+        {{ form.rating }}
+        <br>
+        <label for="{{ form.like.id_for_label }}">{{ form.like.label}}:</label>
+        {{ form.like }}
+        <br>
+        <label for="{{ form.online.id_for_label }}">{{ form.online.label}}:</label>
+        {{ form.online }}
+        <br>
+        <label for="{{ form.message.id_for_label }}">{{ form.message.label}}:</label>
+        {{ form.message }}
+        <br>
+        <input type="submit" value="Отправить" id="samostoyatelnaya5">
+    </form>
+</div>
+    {% else %}
+<br>
+<h2>Благодарим за предоставленную информацию!</h2>
+<h3>Вы сообщили о себе следующее:</h3>
+<ul>
+    <li><span> Имя:</span> {{ data.name }}</li>
+    <li><span> Почта:</span> {{ data.email }}</li>
+    <li><span> Оценка сайта:</span> {{ data.rating }}</li>
+    <li><span> Вам нравится:</span> {{ data.like }}</li>
+    <li><span> Пользуетесь сайтом:</span> {{ data.online }}</li>
+    <li><span> Сообщение автору:</span> {{ data.message }}</li>
+</ul>
+
+    {% endif %}
+    {% endblock %}
